@@ -16,7 +16,30 @@
         </Menu>
 
         <!-- #toolbar -->
-        <ToolBar DockPanel.Dock="Top" MinHeight="32"/>
+        <DockPanel DockPanel.Dock="Top">
+
+            <!-- Pretraga, desno -->
+            <ToolBar DockPanel.Dock="Right" ToolBarTray.IsLocked="True">
+                <TextBox x:Name="PoljePretrage" Width="200" Margin="3" FontSize="14" ToolTip="Unesite tekst za pretragu"/>
+                <Button ToolTip="Pretraži" Click="Pretrazi_Click" Padding="6">
+                    <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="16"/>
+                </Button>
+            </ToolBar>
+
+            <!-- Dodavanje, izmena i brisanje, levo -->
+            <ToolBar ToolBarTray.IsLocked="True">
+                <Button ToolTip="Dodaj" Click="Dodaj_Click" Padding="6">
+                    <TextBlock Text="&#xE710;" FontFamily="Segoe MDL2 Assets" FontSize="16"/>
+                </Button>
+                <Button ToolTip="Izmeni" Click="Izmeni_Click" Padding="6">
+                    <TextBlock Text="&#xE70F;" FontFamily="Segoe MDL2 Assets" FontSize="16"/>
+                </Button>
+                <Button ToolTip="Obriši" Click="Obrisi_Click" Padding="6">
+                    <TextBlock Text="&#xE74D;" FontFamily="Segoe MDL2 Assets" FontSize="16"/>
+                </Button>
+            </ToolBar>
+
+        </DockPanel>
 
         <!-- #status_bar -->
         <StatusBar DockPanel.Dock="Bottom" MinHeight="26"/>
