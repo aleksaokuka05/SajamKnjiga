@@ -11,14 +11,17 @@ using System.Windows.Shapes;
 
 namespace SajamKnjiga
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
+   
+
     public partial class MainWindow : Window
     {
         public MainWindow()
         {
             InitializeComponent();
+
+            // Prozor zauzima 3/4 sirine i visine ekrana
+            Width = SystemParameters.PrimaryScreenWidth * 0.75;
+            Height = SystemParameters.PrimaryScreenHeight * 0.75;
         }
     }
 }
