@@ -54,5 +54,50 @@ namespace SajamKnjiga
         }
 
 
+        private void New_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("New");
+        }
+
+        private void Save_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Save");
+        }
+
+        private void OpenVisitors_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Open Visitors");
+        }
+
+        private void OpenBooks_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Open Books");
+        }
+
+        private void OpenAuthors_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Open Authors");
+        }
+
+        private void OpenPublishers_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Open Publishers");
+        }
+
+        private void Close_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
+
+        private void About_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show(
+                "Sajam knjiga\nAplikacija za upravljanje sajmom knjiga.",
+                "About",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+        }
+
+
     }
 }
