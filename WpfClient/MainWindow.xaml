@@ -5,8 +5,34 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:SajamKnjiga"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Sajam knjiga" WindowStartupLocation="CenterScreen">
+    <DockPanel>
 
-    </Grid>
+        <!-- #menu_bar -->
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="File"/>
+            <MenuItem Header="Edit"/>
+            <MenuItem Header="Help"/>
+        </Menu>
+
+        <!-- #toolbar -->
+        <ToolBar DockPanel.Dock="Top" MinHeight="32"/>
+
+        <!-- #status_bar -->
+        <StatusBar DockPanel.Dock="Bottom" MinHeight="26"/>
+
+        <!-- Centralni panel, poslednji je da bi zauzeo preostali prostor -->
+        <TabControl x:Name="Tabovi" Margin="10">
+            <TabItem Header="Posetioci">
+                <DataGrid x:Name="TabelaPosetilaca" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"/>
+            </TabItem>
+            <TabItem Header="Autori">
+                <DataGrid x:Name="TabelaAutora" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"/>
+            </TabItem>
+            <TabItem Header="Knjige">
+                <DataGrid x:Name="TabelaKnjiga" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"/>
+            </TabItem>
+        </TabControl>
+
+    </DockPanel>
 </Window>
