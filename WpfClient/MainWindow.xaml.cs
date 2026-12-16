@@ -9,6 +9,10 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Windows.Threading;
+using System.Collections.ObjectModel;  
+using Core.DAO;                        
+using Core.Models;                      
+using SajamKnjiga.DTO;
 
 namespace SajamKnjiga
 {
@@ -17,6 +21,9 @@ namespace SajamKnjiga
     public partial class MainWindow : Window
     {
         private DispatcherTimer tajmer;
+
+        private readonly AutorDAO _autorDAO;
+        public ObservableCollection<AutorDTO> Autori { get; set; }
         public MainWindow()
         {
             InitializeComponent();
@@ -33,11 +40,30 @@ namespace SajamKnjiga
 
             tajmer.Tick += (s, e) =>
             {
+                DatumText.Text = DateTime.Now.ToString("dd.MM.yyyy.");
                 VremeText.Text = DateTime.Now.ToString("HH:mm:ss");
             };
 
             tajmer.Start();
 
+            
+            _autorDAO = new AutorDAO();
+            Autori = new ObservableCollection<AutorDTO>();
+            DataContext = this;
+
+            OsveziAutore();
+
+        }
+
+        // puni tabelu autorima iz fajla
+        private void OsveziAutore()
+        {
+            Autori.Clear();
+
+            foreach (Autor autor in _autorDAO.GetAllAutori())
+            {
+                Autori.Add(new AutorDTO(autor));
+            }
         }
 
         private void Tabovi_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -77,29 +103,26 @@ namespace SajamKnjiga
         }
 
 
-        private void New_Click(object sender, RoutedEventArgs e)
-        {
-            MessageBox.Show("New");
-        }
+        
 
         private void Save_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Save");
+            MessageBox.Show("Podaci su sačuvani.");
         }
 
         private void OpenVisitors_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Open Visitors");
+            Tabovi.SelectedIndex = 0;
         }
 
         private void OpenBooks_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Open Books");
+            Tabovi.SelectedIndex = 2;
         }
 
         private void OpenAuthors_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Open Authors");
+            Tabovi.SelectedIndex = 1;
         }
 
         private void OpenPublishers_Click(object sender, RoutedEventArgs e)

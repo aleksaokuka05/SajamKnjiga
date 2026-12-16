@@ -16,7 +16,7 @@
             <MenuItem Header="File">
 
                 <MenuItem Header="New"
-                  Click="New_Click">
+                   Click="Dodaj_Click">
                     <MenuItem.Icon>
                         <TextBlock Text="&#xE710;"
                            FontFamily="Segoe MDL2 Assets"/>
@@ -34,19 +34,33 @@
                 <Separator/>
 
                 <MenuItem Header="Open">
+                    <MenuItem.Icon>
+                        <TextBlock Text="&#xE8E5;" FontFamily="Segoe MDL2 Assets"/>
+                    </MenuItem.Icon>
 
-                    <MenuItem Header="Visitors"
-                      Click="OpenVisitors_Click"/>
+                    <MenuItem Header="Posetioci" Click="OpenVisitors_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Text="&#xE716;" FontFamily="Segoe MDL2 Assets"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
 
-                    <MenuItem Header="Books"
-                      Click="OpenBooks_Click"/>
+                    <MenuItem Header="Knjige" Click="OpenBooks_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Text="&#xE8F1;" FontFamily="Segoe MDL2 Assets"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
 
-                    <MenuItem Header="Authors"
-                      Click="OpenAuthors_Click"/>
+                    <MenuItem Header="Autori" Click="OpenAuthors_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
 
-                    <MenuItem Header="Publishers"
-                      Click="OpenPublishers_Click"/>
-
+                    <MenuItem Header="Izdavači" Click="OpenPublishers_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Text="&#xE821;" FontFamily="Segoe MDL2 Assets"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
                 </MenuItem>
 
                 <Separator/>
@@ -128,7 +142,7 @@
 
             <StatusBarItem>
                 <TextBlock>
-            <Run Text="Sajam knjiga - "/>
+            <Run Text="Sajam knjiga -"/>
             <Run x:Name="AktivniTabText"/>
                 </TextBlock>
             </StatusBarItem>
@@ -136,7 +150,6 @@
             <StatusBarItem HorizontalAlignment="Right">
                 <TextBlock>
             <Run x:Name="DatumText"/>
-            <Run Text=" "/>
             <Run x:Name="VremeText"/>
                 </TextBlock>
             </StatusBarItem>
@@ -151,7 +164,15 @@
                 <DataGrid x:Name="TabelaPosetilaca" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"/>
             </TabItem>
             <TabItem Header="Autori">
-                <DataGrid x:Name="TabelaAutora" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"/>
+                <DataGrid x:Name="TabelaAutora" ItemsSource="{Binding Autori}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*"/>
+                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*"/>
+                        <DataGridTextColumn Header="Broj lične karte" Binding="{Binding BrojLicneKarte}" Width="*"/>
+                        <DataGridTextColumn Header="Datum rođenja" Binding="{Binding DatumRodjenja, StringFormat='dd.MM.yyyy.'}" Width="*"/>
+                        <DataGridTextColumn Header="E-mejl" Binding="{Binding Imejl}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
             <TabItem Header="Knjige">
                 <DataGrid x:Name="TabelaKnjiga" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"/>
