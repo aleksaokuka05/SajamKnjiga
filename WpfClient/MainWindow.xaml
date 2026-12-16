@@ -124,11 +124,29 @@
 
         </DockPanel>
 
-        <!-- #status_bar -->
-        <StatusBar DockPanel.Dock="Bottom" MinHeight="26"/>
+        <StatusBar DockPanel.Dock="Bottom" MinHeight="26">
+
+            <StatusBarItem>
+                <TextBlock>
+            <Run Text="Sajam knjiga - "/>
+            <Run x:Name="AktivniTabText"/>
+                </TextBlock>
+            </StatusBarItem>
+
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock>
+            <Run x:Name="DatumText"/>
+            <Run Text=" "/>
+            <Run x:Name="VremeText"/>
+                </TextBlock>
+            </StatusBarItem>
+
+        </StatusBar>
 
         <!-- Centralni panel, poslednji je da bi zauzeo preostali prostor -->
-        <TabControl x:Name="Tabovi" Margin="10">
+        <TabControl x:Name="Tabovi"
+            Margin="10"
+            SelectionChanged="Tabovi_SelectionChanged">
             <TabItem Header="Posetioci">
                 <DataGrid x:Name="TabelaPosetilaca" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"/>
             </TabItem>

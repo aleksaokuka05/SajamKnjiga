@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Windows.Threading;
 
 namespace SajamKnjiga
 {
@@ -15,6 +16,7 @@ namespace SajamKnjiga
 
     public partial class MainWindow : Window
     {
+        private DispatcherTimer tajmer;
         public MainWindow()
         {
             InitializeComponent();
@@ -23,11 +25,32 @@ namespace SajamKnjiga
             Width = SystemParameters.PrimaryScreenWidth * 0.75;
             Height = SystemParameters.PrimaryScreenHeight * 0.75;
 
+            DatumText.Text = DateTime.Now.ToString("dd.MM.yyyy.");
+            VremeText.Text = DateTime.Now.ToString("HH:mm:ss");
 
+            tajmer = new DispatcherTimer();
+            tajmer.Interval = TimeSpan.FromSeconds(1);
+
+            tajmer.Tick += (s, e) =>
+            {
+                VremeText.Text = DateTime.Now.ToString("HH:mm:ss");
+            };
+
+            tajmer.Start();
+
+        }
+
+        private void Tabovi_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (e.Source == Tabovi)
+            {
+                AktivniTabText.Text = NazivAktivnogTaba();
+            }
         }
 
 
         // Dugmad rade nad entitetom ciji je tab trenutno otvoren
+
         private string? NazivAktivnogTaba()
         {
             return ((TabItem)Tabovi.SelectedItem).Header.ToString();
