@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Core.Models;
+using Core.Observer;
 using Core.Utils;
 
 namespace Core.DAO
@@ -14,11 +15,14 @@ namespace Core.DAO
 
         private int _sledeciId;
 
+        public Subject KnjigaSubject;
+
         public KnjigaDAO()
         {
             _storage = new Storage<Knjiga>("knjige.csv");
             _knjige = _storage.Load();
             _sledeciId = _knjige.Count == 0 ? 1 : _knjige.Max(knjiga => knjiga.Id) + 1;
+            KnjigaSubject = new Subject();
         }
 
 
@@ -46,6 +50,7 @@ namespace Core.DAO
             knjiga.Id = GenerateId();
             _knjige.Add(knjiga);
             _storage.Save(_knjige);
+            KnjigaSubject.NotifyObservers();
             return knjiga;
         }
 
@@ -71,6 +76,7 @@ namespace Core.DAO
             staraKnjiga.ListaZeljaPosetilaca = knjiga.ListaZeljaPosetilaca;
 
             _storage.Save(_knjige);
+            KnjigaSubject.NotifyObservers();
             return staraKnjiga;
         }
 
@@ -87,6 +93,8 @@ namespace Core.DAO
 
             _knjige.Remove(knjiga);
             _storage.Save(_knjige);
+
+            KnjigaSubject.NotifyObservers();
 
             return knjiga;
         }

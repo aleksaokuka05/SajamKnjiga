@@ -28,6 +28,9 @@ namespace SajamKnjiga
         private readonly AutorController _autorController;
         public ObservableCollection<AutorDTO> Autori { get; set; }
         public AutorDTO? SelectedAutor { get; set; }
+
+        private readonly KnjigaController _knjigaController;         
+        public ObservableCollection<KnjigaDTO> Knjige { get; set; }
         public MainWindow()
         {
             InitializeComponent();
@@ -53,9 +56,14 @@ namespace SajamKnjiga
 
             _autorController = new AutorController(new AutorDAO(), new AdresaDAO(), new IzdavacDAO());
             Autori = new ObservableCollection<AutorDTO>();
+
+            _knjigaController = new KnjigaController(new KnjigaDAO());   
+            Knjige = new ObservableCollection<KnjigaDTO>();
+
             DataContext = this;
 
             _autorController.Subscribe(this);
+            _knjigaController.Subscribe(this);
             Update();
 
         }
@@ -64,6 +72,7 @@ namespace SajamKnjiga
         public void Update()
         {
             OsveziAutore();
+            OsveziKnjige();
         }
 
       
@@ -74,6 +83,16 @@ namespace SajamKnjiga
             foreach (Autor autor in _autorController.GetAllAutori())
             {
                 Autori.Add(new AutorDTO(autor));
+            }
+        }
+
+        private void OsveziKnjige()
+        {
+            Knjige.Clear();
+
+            foreach (Knjiga knjiga in _knjigaController.GetAllKnjige())
+            {
+                Knjige.Add(new KnjigaDTO(knjiga));
             }
         }
 
