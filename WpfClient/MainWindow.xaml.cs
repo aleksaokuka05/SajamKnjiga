@@ -11,18 +11,21 @@ using System.Windows.Shapes;
 using System.Windows.Threading;
 using System.Collections.ObjectModel;  
 using Core.DAO;                        
-using Core.Models;                      
+using Core.Models;
+using Core.Observer;
+using SajamKnjiga.Controllers;
 using SajamKnjiga.DTO;
+using SajamKnjiga.Views;
 
 namespace SajamKnjiga
 {
-   
 
-    public partial class MainWindow : Window
+    // Izvor: OISISI, Vezbe 7, MVCExample (Observer i MVC)
+    public partial class MainWindow : Window, IObserver
     {
         private DispatcherTimer tajmer;
 
-        private readonly AutorDAO _autorDAO;
+        private readonly AutorController _autorController;
         public ObservableCollection<AutorDTO> Autori { get; set; }
         public MainWindow()
         {
@@ -46,21 +49,28 @@ namespace SajamKnjiga
 
             tajmer.Start();
 
-            
-            _autorDAO = new AutorDAO();
+
+            _autorController = new AutorController(new AutorDAO(), new AdresaDAO());
             Autori = new ObservableCollection<AutorDTO>();
             DataContext = this;
 
-            OsveziAutore();
+            _autorController.Subscribe(this);
+            Update();
 
         }
 
-        // puni tabelu autorima iz fajla
+       
+        public void Update()
+        {
+            OsveziAutore();
+        }
+
+      
         private void OsveziAutore()
         {
             Autori.Clear();
 
-            foreach (Autor autor in _autorDAO.GetAllAutori())
+            foreach (Autor autor in _autorController.GetAllAutori())
             {
                 Autori.Add(new AutorDTO(autor));
             }
@@ -84,7 +94,17 @@ namespace SajamKnjiga
 
         private void Dodaj_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Dodavanje - " + NazivAktivnogTaba());
+            // 1 je tab Autori
+            if (Tabovi.SelectedIndex == 1)
+            {
+                DodajAutora prozor = new DodajAutora(_autorController);
+                prozor.Owner = this;
+                prozor.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("Dodavanje - " + NazivAktivnogTaba());
+            }
         }
 
         private void Izmeni_Click(object sender, RoutedEventArgs e)
