@@ -1,0 +1,95 @@
+﻿<Window x:Class="SajamKnjiga.Views.AutorForma"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dodavanje autora" Width="480" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Window.Resources>
+        <!-- Izvor: OISISI, Vezbe 8, ValidationExample -->
+        <ControlTemplate x:Key="ValidationTemplate">
+            <StackPanel>
+                <AdornedElementPlaceholder x:Name="polje"/>
+                <TextBlock Text="{Binding [0].ErrorContent}" Foreground="Red"/>
+            </StackPanel>
+        </ControlTemplate>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Margin" Value="0,0,0,20"/>
+            <Setter Property="Validation.ErrorTemplate" Value="{StaticResource ValidationTemplate}"/>
+        </Style>
+        <Style TargetType="DatePicker">
+            <Setter Property="Margin" Value="0,0,0,20"/>
+            <Setter Property="Validation.ErrorTemplate" Value="{StaticResource ValidationTemplate}"/>
+        </Style>
+    </Window.Resources>
+
+    <TabControl Margin="10">
+        <TabItem Header="Informacije">
+            <AdornerDecorator>
+
+                <Grid Margin="20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="140"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="Ime *"/>
+                    <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Autor.Ime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+
+                    <TextBlock Grid.Row="1" Text="Prezime *"/>
+                    <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Autor.Prezime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+
+                    <TextBlock Grid.Row="2" Text="Datum rođenja *"/>
+                    <DatePicker Grid.Row="2" Grid.Column="1" Language="sr-Latn-RS" SelectedDate="{Binding Autor.DatumRodjenja, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+
+                    <!-- Adresa -->
+                    <TextBlock Grid.Row="3" Text="Ulica *"/>
+                    <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding Autor.Ulica, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+
+                    <TextBlock Grid.Row="4" Text="Broj *"/>
+                    <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding Autor.Broj, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+
+                    <TextBlock Grid.Row="5" Text="Grad *"/>
+                    <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding Autor.Grad, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+
+                    <TextBlock Grid.Row="6" Text="Država *"/>
+                    <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding Autor.Drzava, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+
+                    <TextBlock Grid.Row="7" Text="Kontakt telefon *"/>
+                    <TextBox Grid.Row="7" Grid.Column="1" Text="{Binding Autor.Telefon, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+
+                    <TextBlock Grid.Row="8" Text="Email *"/>
+                    <TextBox Grid.Row="8" Grid.Column="1" Text="{Binding Autor.Imejl, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+
+                    <TextBlock Grid.Row="9" Text="Broj lične karte *"/>
+                    <TextBox Grid.Row="9" Grid.Column="1" Text="{Binding Autor.BrojLicneKarte, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+
+                    <TextBlock Grid.Row="10" Text="Godine iskustva *"/>
+                    <TextBox Grid.Row="10" Grid.Column="1" Text="{Binding Autor.GodineIskustva, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+
+                    <StackPanel Grid.Row="11" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="Odustani" Width="90" Margin="0,0,10,0" Click="Odustani_Click"/>
+                        <Button Content="Potvrdi" Width="90" IsEnabled="{Binding Autor.IsValid}" Click="Potvrdi_Click"/>
+                    </StackPanel>
+                </Grid>
+
+            </AdornerDecorator>
+        </TabItem>
+
+        <!-- Vidi se samo kod izmene, sadrzaj dolazi u 8.21 -->
+        <TabItem x:Name="TabKnjige" Header="Knjige"/>
+    </TabControl>
+</Window>

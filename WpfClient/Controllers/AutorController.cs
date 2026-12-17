@@ -1,6 +1,8 @@
 ﻿using Core.DAO;
 using Core.Models;
 using Core.Observer;
+using Core.Services;
+
 
 namespace SajamKnjiga.Controllers
 {
@@ -9,11 +11,13 @@ namespace SajamKnjiga.Controllers
     {
         private readonly AutorDAO _autorDAO;
         private readonly AdresaDAO _adresaDAO;
+        private readonly IzdavacDAO _izdavacDAO;
 
-        public AutorController(AutorDAO autorDAO, AdresaDAO adresaDAO)
+        public AutorController(AutorDAO autorDAO, AdresaDAO adresaDAO, IzdavacDAO izdavacDAO)
         {
             _autorDAO = autorDAO;
             _adresaDAO = adresaDAO;
+            _izdavacDAO = izdavacDAO;
         }
 
         public List<Autor> GetAllAutori()
@@ -45,9 +49,56 @@ namespace SajamKnjiga.Controllers
             }
         }
 
-        public void Update(Autor autor)
+        public Autor? GetAutorById(int id)
         {
+            return _autorDAO.GetAutorById(id);
+        }
+
+        public Adresa? GetAdresa(int adresaId)
+        {
+            return _adresaDAO.GetAdresaById(adresaId);
+        }
+
+        public void Update(Autor autor, Adresa adresa)
+        {
+            Autor? postojeci = _autorDAO.GetAutorById(autor.Id);
+
+            if (postojeci is null)
+            {
+                throw new InvalidOperationException("Autor nije pronađen.");
+            }
+
+            // Ova dva reda proveravaju pravila pre cuvanja
+            ProveriBrojLicneKarte(autor);
+            ProveriIskustvoSefa(autor);
+
+            // Menja se postojeca adresa, a ako je nema, dodaje se nova
+            adresa.Id = postojeci.AdresaId;
+
+            if (_adresaDAO.UpdateAdresa(adresa) is null)
+            {
+                _adresaDAO.AddAdresa(adresa);
+            }
+
+            autor.AdresaId = adresa.Id;
+            autor.Adresa = adresa;
+            autor.Knjige = postojeci.Knjige;
+
             _autorDAO.UpdateAutor(autor);
+        }
+
+        // Autor koji je sef izdavaca mora da ima dovoljno godina iskustva
+        private void ProveriIskustvoSefa(Autor autor)
+        {
+            foreach (Izdavac izdavac in _izdavacDAO.GetAllIzdavaci())
+            {
+                if (izdavac.SefIzdavacaId == autor.Id &&
+                    autor.GodineIskustva < PublisherService.MinimalnoIskustvoSefa)
+                {
+                    throw new InvalidOperationException(
+                        $"Autor je šef izdavača {izdavac.Naziv} i mora imati najmanje {PublisherService.MinimalnoIskustvoSefa} godina iskustva.");
+                }
+            }
         }
 
         public void Delete(int autorId)
