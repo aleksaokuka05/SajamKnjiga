@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Core.Models;
+using Core.Observer;
 using Core.Utils;
 
 namespace Core.DAO
@@ -14,11 +15,14 @@ namespace Core.DAO
 
         private int _sledeciId;
 
+        public Subject AutorSubject;
+
         public AutorDAO()
         {
             _storage = new Storage<Autor>("autori.csv");
             _autori = _storage.Load();
             _sledeciId = _autori.Count == 0 ? 1 : _autori.Max(autor => autor.Id) + 1;
+            AutorSubject = new Subject();
         }
 
         private int GenerateId()
@@ -31,6 +35,7 @@ namespace Core.DAO
             autor.Id = GenerateId();
             _autori.Add(autor);
             _storage.Save(_autori);
+            AutorSubject.NotifyObservers();
 
             return autor;
         }
@@ -53,6 +58,7 @@ namespace Core.DAO
             stariAutor.Knjige = autor.Knjige;
 
             _storage.Save(_autori);
+            AutorSubject.NotifyObservers();
 
             return stariAutor;
         }
@@ -78,6 +84,7 @@ namespace Core.DAO
 
             _autori.Remove(autor);
             _storage.Save(_autori);
+            AutorSubject.NotifyObservers();
 
             return autor;
         }
