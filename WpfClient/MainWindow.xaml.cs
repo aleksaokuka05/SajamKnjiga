@@ -27,6 +27,7 @@ namespace SajamKnjiga
 
         private readonly AutorController _autorController;
         public ObservableCollection<AutorDTO> Autori { get; set; }
+        public AutorDTO? SelectedAutor { get; set; }
         public MainWindow()
         {
             InitializeComponent();
@@ -50,7 +51,7 @@ namespace SajamKnjiga
             tajmer.Start();
 
 
-            _autorController = new AutorController(new AutorDAO(), new AdresaDAO());
+            _autorController = new AutorController(new AutorDAO(), new AdresaDAO(), new IzdavacDAO());
             Autori = new ObservableCollection<AutorDTO>();
             DataContext = this;
 
@@ -97,7 +98,7 @@ namespace SajamKnjiga
             // 1 je tab Autori
             if (Tabovi.SelectedIndex == 1)
             {
-                DodajAutora prozor = new DodajAutora(_autorController);
+                AutorForma prozor = new AutorForma(_autorController);   
                 prozor.Owner = this;
                 prozor.ShowDialog();
             }
@@ -109,7 +110,35 @@ namespace SajamKnjiga
 
         private void Izmeni_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Izmena - " + NazivAktivnogTaba());
+            // 1 je tab Autori
+            if (Tabovi.SelectedIndex == 1)
+            {
+                IzmeniAutora();   
+            }
+            else
+            {
+                MessageBox.Show("Izmena - " + NazivAktivnogTaba());
+            }
+        }
+
+        
+        private void IzmeniAutora()
+        {
+            if (SelectedAutor == null)
+            {
+                MessageBox.Show("Prvo označite autora u tabeli.");
+                return;
+            }
+
+            Autor? autor = _autorController.GetAutorById(SelectedAutor.Id);
+            if (autor == null) return;
+
+            // Kopija podataka, da Odustani ne promeni tabelu
+            AutorDTO kopija = new AutorDTO(autor, _autorController.GetAdresa(autor.AdresaId));
+
+            AutorForma prozor = new AutorForma(_autorController, kopija);
+            prozor.Owner = this;
+            prozor.ShowDialog();
         }
 
         private void Obrisi_Click(object sender, RoutedEventArgs e)

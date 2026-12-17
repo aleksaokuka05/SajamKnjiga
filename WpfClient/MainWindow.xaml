@@ -164,7 +164,7 @@
                 <DataGrid x:Name="TabelaPosetilaca" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"/>
             </TabItem>
             <TabItem Header="Autori">
-                <DataGrid x:Name="TabelaAutora" ItemsSource="{Binding Autori}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
+                <DataGrid x:Name="TabelaAutora" ItemsSource="{Binding Autori}" SelectedItem="{Binding SelectedAutor}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*"/>
                         <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*"/>

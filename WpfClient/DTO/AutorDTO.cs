@@ -179,6 +179,19 @@ namespace SajamKnjiga.DTO
             GodineIskustva = autor.GodineIskustva.ToString();
         }
 
+
+        // Za formu za izmenu, gde treba i adresa
+        public AutorDTO(Autor autor, Adresa? adresa) : this(autor)
+        {
+            if (adresa != null)
+            {
+                Ulica = adresa.Ulica;
+                Broj = adresa.Broj;
+                Grad = adresa.Grad;
+                Drzava = adresa.Drzava;
+            }
+        }
+
         public Autor ToAutor()
         {
             return new Autor
