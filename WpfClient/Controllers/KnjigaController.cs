@@ -12,19 +12,24 @@ namespace SajamKnjiga.Controllers
         private readonly KnjigaDAO _knjigaDAO;
         private readonly AutorDAO _autorDAO;
         private readonly IzdavacDAO _izdavacDAO;
-
         private readonly KnjigaAutorDAO _knjigaAutorDAO;
+        private readonly KupovinaDAO _kupovinaDAO;                   
+        private readonly StavkaListeZeljaDAO _stavkaListeZeljaDAO;   
 
         public KnjigaController(
             KnjigaDAO knjigaDAO,
             AutorDAO autorDAO,
             IzdavacDAO izdavacDAO,
-            KnjigaAutorDAO knjigaAutorDAO)
+            KnjigaAutorDAO knjigaAutorDAO,
+            KupovinaDAO kupovinaDAO,
+            StavkaListeZeljaDAO stavkaListeZeljaDAO)
         {
             _knjigaDAO = knjigaDAO;
             _autorDAO = autorDAO;
             _izdavacDAO = izdavacDAO;
             _knjigaAutorDAO = knjigaAutorDAO;
+            _kupovinaDAO = kupovinaDAO;                   
+            _stavkaListeZeljaDAO = stavkaListeZeljaDAO;    
         }
 
         public List<Knjiga> GetAllKnjige()
@@ -98,8 +103,31 @@ namespace SajamKnjiga.Controllers
 
         public void Delete(int id)
         {
+            ProveriDaLiSeKoristi(id);               
             SacuvajAutore(id, new List<Autor>());   // brisu se i veze sa autorima
             _knjigaDAO.RemoveKnjiga(id);
+        }
+
+        // knjiga koja je kupljena ili je na nekoj listi zelja ne sme da se obrise
+        private void ProveriDaLiSeKoristi(int knjigaId)
+        {
+            int brojKupovina = 0;
+
+            foreach (Kupovina kupovina in _kupovinaDAO.GetAllKupovine())
+            {
+                if (kupovina.KnjigaId == knjigaId)
+                {
+                    brojKupovina++;
+                }
+            }
+
+            int brojZelja = _stavkaListeZeljaDAO.PronadjiPosetioceZaKnjigu(knjigaId).Count;
+
+            if (brojKupovina > 0 || brojZelja > 0)
+            {
+                throw new InvalidOperationException(
+                    $"Knjiga ne može da se obriše jer ima kupovine ({brojKupovina}) ili je na listi želja ({brojZelja}).");
+            }
         }
 
         public void Subscribe(IObserver observer)

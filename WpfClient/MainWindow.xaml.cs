@@ -70,13 +70,13 @@ namespace SajamKnjiga
             KupovinaDAO kupovinaDAO = new KupovinaDAO();
             StavkaListeZeljaDAO stavkaListeZeljaDAO = new StavkaListeZeljaDAO();
 
-            _autorController = new AutorController(autorDAO, adresaDAO, izdavacDAO);
+            _autorController = new AutorController(autorDAO, adresaDAO, izdavacDAO, knjigaAutorDAO);
             Autori = new ObservableCollection<AutorDTO>();
 
             _posetilacController = new PosetilacController(posetilacDAO, adresaDAO, kupovinaDAO, stavkaListeZeljaDAO);
             Posetioci = new ObservableCollection<PosetilacDTO>();
 
-            _knjigaController = new KnjigaController(knjigaDAO, autorDAO, izdavacDAO, knjigaAutorDAO);
+            _knjigaController = new KnjigaController(knjigaDAO, autorDAO, izdavacDAO, knjigaAutorDAO, kupovinaDAO, stavkaListeZeljaDAO);
             Knjige = new ObservableCollection<KnjigaDTO>();
 
             DataContext = this;
@@ -284,12 +284,73 @@ namespace SajamKnjiga
                     }
                 }
             }
-            // Brisanje autora i knjige ćemo dodati kasnije
-            else
+            // NOVO: brisanje autora i knjige (8.12)
+            else if (Tabovi.SelectedIndex == 1)
             {
-                MessageBox.Show("Brisanje - " + NazivAktivnogTaba());
+                ObrisiAutora();
+            }
+            else if (Tabovi.SelectedIndex == 2)
+            {
+                ObrisiKnjigu();
             }
         }
+
+        // NOVO: brisanje autora uz potvrdu (8.12)
+        private void ObrisiAutora()
+        {
+            if (SelectedAutor == null)
+            {
+                MessageBox.Show("Prvo označite autora u tabeli.");
+                return;
+            }
+
+            MessageBoxResult rezultat = MessageBox.Show(
+                $"Da li ste sigurni da želite da obrišete autora {SelectedAutor.Ime} {SelectedAutor.Prezime}?",
+                "Potvrda brisanja",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Warning);
+
+            if (rezultat != MessageBoxResult.Yes)
+                return;
+
+            try
+            {
+                _autorController.Delete(SelectedAutor.Id);
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        // NOVO: brisanje knjige uz potvrdu (8.12)
+        private void ObrisiKnjigu()
+        {
+            if (SelectedKnjiga == null)
+            {
+                MessageBox.Show("Prvo označite knjigu u tabeli.");
+                return;
+            }
+
+            MessageBoxResult rezultat = MessageBox.Show(
+                $"Da li ste sigurni da želite da obrišete knjigu {SelectedKnjiga.Naziv}?",
+                "Potvrda brisanja",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Warning);
+
+            if (rezultat != MessageBoxResult.Yes)
+                return;
+
+            try
+            {
+                _knjigaController.Delete(SelectedKnjiga.Id);
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+        
 
         private void Pretrazi_Click(object sender, RoutedEventArgs e)
         {

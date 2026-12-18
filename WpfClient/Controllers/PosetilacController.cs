@@ -121,7 +121,14 @@ namespace SajamKnjiga.Controllers
         public void Delete(int posetilacId)
         {
             ProveriDaLiSeKoristi(posetilacId);
-            _posetilacDAO.RemovePosetilac(posetilacId);
+
+            // brise se i adresa posetioca, da ne ostane neiskoriscena u adrese.csv
+            Posetilac? posetilac = _posetilacDAO.RemovePosetilac(posetilacId);
+
+            if (posetilac != null)
+            {
+                _adresaDAO.RemoveAdresa(posetilac.AdresaId);
+            }
         }
 
         // Posetilac sa kupovinama ili listom zelja ne sme da se obrise,
