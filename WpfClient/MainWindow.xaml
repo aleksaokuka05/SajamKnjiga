@@ -164,7 +164,6 @@
                 <DataGrid x:Name="TabelaPosetilaca"
               ItemsSource="{Binding Posetioci}"
               SelectedItem="{Binding SelectedPosetilac, Mode=TwoWay}"
-              SelectionChanged="TabelaPosetilaca_SelectionChanged"
               AutoGenerateColumns="False"
               IsReadOnly="True"
               SelectionMode="Single">
@@ -213,7 +212,7 @@
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="*"/>
                         <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="*"/>
-                        <DataGridTextColumn Header="Cena" Binding="{Binding Cena, StringFormat='F2'}" Width="*"/>
+                        <DataGridTextColumn Header="Cena" Binding="{Binding Cena}" Width="*"/>
                         <DataGridTextColumn Header="Godina izdanja" Binding="{Binding GodinaIzdanja}" Width="*"/>
                         <DataGridTextColumn Header="Žanr" Binding="{Binding Zanr}" Width="*"/>
                     </DataGrid.Columns>

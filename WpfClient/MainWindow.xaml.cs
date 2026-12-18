@@ -58,21 +58,25 @@ namespace SajamKnjiga
             tajmer.Start();
 
 
-            _autorController = new AutorController(new AutorDAO(), new AdresaDAO(), new IzdavacDAO());
+            // Svaki DAO se pravi samo jednom i deli izmedju kontrolera,
+            // da svi rade sa istim podacima i istim brojacima ID-jeva
+            AdresaDAO adresaDAO = new AdresaDAO();
+            AutorDAO autorDAO = new AutorDAO();
+            IzdavacDAO izdavacDAO = new IzdavacDAO();
+            KnjigaDAO knjigaDAO = new KnjigaDAO();
+            PosetilacDAO posetilacDAO = new PosetilacDAO();
+            KnjigaAutorDAO knjigaAutorDAO = new KnjigaAutorDAO();
+
+            KupovinaDAO kupovinaDAO = new KupovinaDAO();
+            StavkaListeZeljaDAO stavkaListeZeljaDAO = new StavkaListeZeljaDAO();
+
+            _autorController = new AutorController(autorDAO, adresaDAO, izdavacDAO);
             Autori = new ObservableCollection<AutorDTO>();
 
-            _posetilacController = new PosetilacController(
-            new PosetilacDAO(),
-            new AdresaDAO()
-            );
-
+            _posetilacController = new PosetilacController(posetilacDAO, adresaDAO, kupovinaDAO, stavkaListeZeljaDAO);
             Posetioci = new ObservableCollection<PosetilacDTO>();
 
-            _knjigaController = new KnjigaController(
-            new KnjigaDAO(),
-            new AutorDAO(),
-            new IzdavacDAO()
-            );
+            _knjigaController = new KnjigaController(knjigaDAO, autorDAO, izdavacDAO, knjigaAutorDAO);
             Knjige = new ObservableCollection<KnjigaDTO>();
 
             DataContext = this;
@@ -134,12 +138,7 @@ namespace SajamKnjiga
             }
         }
 
-        private void TabelaPosetilaca_SelectionChanged(
-        object sender,
-        SelectionChangedEventArgs e)
-        {
-            SelectedPosetilac = TabelaPosetilaca.SelectedItem as PosetilacDTO;
-        }
+       
 
         // Dugmad rade nad entitetom ciji je tab trenutno otvoren
 
@@ -275,7 +274,14 @@ namespace SajamKnjiga
 
                 if (rezultat == MessageBoxResult.Yes)
                 {
-                    _posetilacController.Delete(SelectedPosetilac.Id);
+                    try
+                    {
+                        _posetilacController.Delete(SelectedPosetilac.Id);
+                    }
+                    catch (InvalidOperationException ex)
+                    {
+                        MessageBox.Show(ex.Message, "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    }
                 }
             }
             // Brisanje autora i knjige ćemo dodati kasnije

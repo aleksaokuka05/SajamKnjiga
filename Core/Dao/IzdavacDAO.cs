@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Core.Models;
+using Core.Observer;
 using Core.Utils;
 
 
@@ -14,6 +15,8 @@ namespace Core.DAO
         private readonly List<Izdavac> _izdavaci;
         private readonly Storage<Izdavac> _storage;
 
+        public Subject IzdavacSubject;
+
         private int _sledeciId;
 
         public IzdavacDAO()
@@ -22,9 +25,9 @@ namespace Core.DAO
             _izdavaci = _storage.Load();
            
 
-            _sledeciId = _izdavaci.Count == 0
-                ? 1
-                : _izdavaci.Max(izdavac => izdavac.Id) + 1;
+            _sledeciId = _izdavaci.Count == 0 ? 1 : _izdavaci.Max(izdavac => izdavac.Id) + 1;
+
+            IzdavacSubject = new Subject();
         }
 
         private int GenerateId()
@@ -38,6 +41,8 @@ namespace Core.DAO
 
             _izdavaci.Add(izdavac);
             _storage.Save(_izdavaci);
+
+            IzdavacSubject.NotifyObservers();
 
             return izdavac;
         }
@@ -57,6 +62,8 @@ namespace Core.DAO
             stariIzdavac.Knjige = izdavac.Knjige;
 
             _storage.Save(_izdavaci);
+
+            IzdavacSubject.NotifyObservers();
 
             return stariIzdavac;
         }
@@ -81,6 +88,8 @@ namespace Core.DAO
 
             _izdavaci.Remove(izdavac);
             _storage.Save(_izdavaci);
+
+            IzdavacSubject.NotifyObservers();
 
             return izdavac;
         }

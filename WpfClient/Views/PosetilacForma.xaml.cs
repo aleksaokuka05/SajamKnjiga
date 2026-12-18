@@ -7,6 +7,7 @@ using SajamKnjiga.DTO;
 
 namespace SajamKnjiga.Views
 {
+    // Izvor: OISISI, Vezbe 8, ValidationExample (AddVehicle)
     public partial class PosetilacForma : Window
     {
         private readonly PosetilacController _posetilacController;
@@ -31,22 +32,34 @@ namespace SajamKnjiga.Views
             _posetilacController = posetilacController;
             _izmena = posetilac != null;
 
-            Posetilac = posetilac == null
-                ? new PosetilacDTO()
-                : new PosetilacDTO(
-                    _posetilacController.GetPosetilacById(posetilac.Id)!,
-                    _posetilacController.GetAdresa(
-                        _posetilacController.GetPosetilacById(posetilac.Id)!.AdresaId
-                    )
-                );
+           
+            Posetilac = new PosetilacDTO();
+
+            if (posetilac != null)
+            {
+                Posetilac? postojeci = _posetilacController.GetPosetilacById(posetilac.Id);
+
+                if (postojeci != null)
+                {
+                    Posetilac = new PosetilacDTO(postojeci, _posetilacController.GetAdresa(postojeci.AdresaId));
+                }
+            }
 
             Statusi = Enum.GetValues(typeof(StatusPosetioca));
 
             DataContext = this;
 
-            Title = posetilac == null
-                ? "Dodavanje posetioca"
-                : "Izmena posetioca";
+            if (_izmena)
+            {
+                Title = "Izmena posetioca";
+            }
+            else
+            {
+                //  tabovi Kupljene i Zelje postoje samo kod izmene (8.11)
+                Title = "Dodavanje posetioca";
+                TabKupljene.Visibility = Visibility.Collapsed;
+                TabZelje.Visibility = Visibility.Collapsed;
+            }
         }
 
 
