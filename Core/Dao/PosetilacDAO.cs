@@ -4,16 +4,19 @@ using System.Collections.Generic;
 using System.Linq;
 using Core.Models;
 using Core.Utils;
+using Core.Observer;
 
 namespace Core.DAO
 {
     // Izvor: OISISI, Vezbe 3, CRUDExample (DAO pattern)
     public class PosetilacDAO
     {
+        
         private readonly List<Posetilac> _posetioci;
         private readonly Storage<Posetilac> _storage;
 
         private int _sledeciId;
+        public Subject PosetilacSubject;
 
         public PosetilacDAO()
         {
@@ -23,6 +26,8 @@ namespace Core.DAO
             _sledeciId = _posetioci.Count == 0
                 ? 1
                 : _posetioci.Max(posetilac => posetilac.Id) + 1;
+
+            PosetilacSubject = new Subject();
         }
 
         private int GenerateId()
@@ -36,6 +41,8 @@ namespace Core.DAO
 
             _posetioci.Add(posetilac);
             _storage.Save(_posetioci);
+
+            PosetilacSubject.NotifyObservers();
 
             return posetilac;
         }
@@ -62,6 +69,8 @@ namespace Core.DAO
 
             _storage.Save(_posetioci);
 
+            PosetilacSubject.NotifyObservers();
+
             return stariPosetilac;
         }
 
@@ -85,6 +94,8 @@ namespace Core.DAO
 
             _posetioci.Remove(posetilac);
             _storage.Save(_posetioci);
+
+            PosetilacSubject.NotifyObservers();
 
             return posetilac;
         }

@@ -161,7 +161,35 @@
             Margin="10"
             SelectionChanged="Tabovi_SelectionChanged">
             <TabItem Header="Posetioci">
-                <DataGrid x:Name="TabelaPosetilaca" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"/>
+                <DataGrid x:Name="TabelaPosetilaca"
+              ItemsSource="{Binding Posetioci}"
+              SelectedItem="{Binding SelectedPosetilac}"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              SelectionMode="Single">
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Broj članske karte"
+                                Binding="{Binding BrojClanskeKarte}"
+                                Width="*"/>
+
+                        <DataGridTextColumn Header="Ime"
+                                Binding="{Binding Ime}"
+                                Width="*"/>
+
+                        <DataGridTextColumn Header="Prezime"
+                                Binding="{Binding Prezime}"
+                                Width="*"/>
+
+                        <DataGridTextColumn Header="Adresa"
+                                Binding="{Binding Adresa}"
+                                Width="2*"/>
+
+                        <DataGridTextColumn Header="Status"
+                                Binding="{Binding Status}"
+                                Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
             <TabItem Header="Autori">
                 <DataGrid x:Name="TabelaAutora" ItemsSource="{Binding Autori}" SelectedItem="{Binding SelectedAutor}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
