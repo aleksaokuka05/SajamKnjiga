@@ -137,12 +137,20 @@ namespace SajamKnjiga
             return ((TabItem)Tabovi.SelectedItem).Header.ToString();
         }
 
+
         private void Dodaj_Click(object sender, RoutedEventArgs e)
         {
-            // 1 je tab Autori
-            if (Tabovi.SelectedIndex == 1)
+            // 0 je tab Posetioci
+            if (Tabovi.SelectedIndex == 0)
             {
-                AutorForma prozor = new AutorForma(_autorController);   
+                PosetilacForma prozor = new PosetilacForma(_posetilacController);
+                prozor.Owner = this;
+                prozor.ShowDialog();
+            }
+            // 1 je tab Autori
+            else if (Tabovi.SelectedIndex == 1)
+            {
+                AutorForma prozor = new AutorForma(_autorController);
                 prozor.Owner = this;
                 prozor.ShowDialog();
             }
@@ -151,6 +159,7 @@ namespace SajamKnjiga
                 MessageBox.Show("Dodavanje - " + NazivAktivnogTaba());
             }
         }
+
 
         private void Izmeni_Click(object sender, RoutedEventArgs e)
         {

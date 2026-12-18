@@ -179,6 +179,8 @@ namespace SajamKnjiga.DTO
             }
         }
 
+        public string Adresa => $"{Ulica} {Broj}, {Grad}, {Drzava}";
+
         public PosetilacDTO()
         {
         }
