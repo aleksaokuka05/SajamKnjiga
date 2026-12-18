@@ -163,7 +163,8 @@
             <TabItem Header="Posetioci">
                 <DataGrid x:Name="TabelaPosetilaca"
               ItemsSource="{Binding Posetioci}"
-              SelectedItem="{Binding SelectedPosetilac}"
+              SelectedItem="{Binding SelectedPosetilac, Mode=TwoWay}"
+              SelectionChanged="TabelaPosetilaca_SelectionChanged"
               AutoGenerateColumns="False"
               IsReadOnly="True"
               SelectionMode="Single">

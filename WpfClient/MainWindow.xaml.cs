@@ -129,6 +129,12 @@ namespace SajamKnjiga
             }
         }
 
+        private void TabelaPosetilaca_SelectionChanged(
+        object sender,
+        SelectionChangedEventArgs e)
+        {
+            SelectedPosetilac = TabelaPosetilaca.SelectedItem as PosetilacDTO;
+        }
 
         // Dugmad rade nad entitetom ciji je tab trenutno otvoren
 
@@ -161,12 +167,31 @@ namespace SajamKnjiga
         }
 
 
+
         private void Izmeni_Click(object sender, RoutedEventArgs e)
         {
-            // 1 je tab Autori
-            if (Tabovi.SelectedIndex == 1)
+ 
+            // 0 je tab Posetioci
+            if (Tabovi.SelectedIndex == 0)
             {
-                IzmeniAutora();   
+                if (SelectedPosetilac  == null)
+                {
+                    MessageBox.Show("Izaberite posetioca kojeg želite da izmenite.");
+                    return;
+                }
+
+                PosetilacForma prozor = new PosetilacForma(
+                    _posetilacController,
+                    SelectedPosetilac
+                );
+
+                prozor.Owner = this;
+                prozor.ShowDialog();
+            }
+            // 1 je tab Autori
+            else if (Tabovi.SelectedIndex == 1)
+            {
+                IzmeniAutora();
             }
             else
             {
@@ -174,7 +199,8 @@ namespace SajamKnjiga
             }
         }
 
-        
+       
+
         private void IzmeniAutora()
         {
             if (SelectedAutor == null)
