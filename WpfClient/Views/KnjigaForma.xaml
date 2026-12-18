@@ -7,6 +7,26 @@
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize">
 
+    <!-- NOVO: poruka o gresci ispod polja, isto kao u AutorForma -->
+    <Window.Resources>
+        <!-- Izvor: OISISI, Vezbe 8, ValidationExample -->
+        <ControlTemplate x:Key="ValidationTemplate">
+            <StackPanel>
+                <AdornedElementPlaceholder/>
+                <TextBlock Text="{Binding [0].ErrorContent}" Foreground="Red"/>
+            </StackPanel>
+        </ControlTemplate>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Margin" Value="0,0,0,20"/>
+            <Setter Property="Validation.ErrorTemplate" Value="{StaticResource ValidationTemplate}"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Margin" Value="0,0,0,20"/>
+            <Setter Property="Validation.ErrorTemplate" Value="{StaticResource ValidationTemplate}"/>
+        </Style>
+    </Window.Resources>
+
     <Grid Margin="20">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="140"/>
@@ -27,43 +47,52 @@
 
         <TextBlock Grid.Row="0" Text="ISBN *"/>
         <TextBox Grid.Row="0" Grid.Column="1"
-                 Text="{Binding Knjiga.ISBN, UpdateSourceTrigger=PropertyChanged}"/>
+                 Text="{Binding Knjiga.ISBN, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
         <TextBlock Grid.Row="1" Text="Naziv *"/>
         <TextBox Grid.Row="1" Grid.Column="1"
-                 Text="{Binding Knjiga.Naziv, UpdateSourceTrigger=PropertyChanged}"/>
+                 Text="{Binding Knjiga.Naziv, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
         <TextBlock Grid.Row="2" Text="Cena *"/>
         <TextBox Grid.Row="2" Grid.Column="1"
-                 Text="{Binding Knjiga.Cena, UpdateSourceTrigger=PropertyChanged}"/>
+                 Text="{Binding Knjiga.Cena, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
         <TextBlock Grid.Row="3" Text="Godina izdanja *"/>
         <TextBox Grid.Row="3" Grid.Column="1"
-                 Text="{Binding Knjiga.GodinaIzdanja, UpdateSourceTrigger=PropertyChanged}"/>
+                 Text="{Binding Knjiga.GodinaIzdanja, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
         <TextBlock Grid.Row="4" Text="Žanr *"/>
         <TextBox Grid.Row="4" Grid.Column="1"
-                 Text="{Binding Knjiga.Zanr, UpdateSourceTrigger=PropertyChanged}"/>
+                 Text="{Binding Knjiga.Zanr, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
         <TextBlock Grid.Row="5" Text="Broj strana *"/>
         <TextBox Grid.Row="5" Grid.Column="1"
-                 Text="{Binding Knjiga.BrojStrana, UpdateSourceTrigger=PropertyChanged}"/>
+                 Text="{Binding Knjiga.BrojStrana, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
         <TextBlock Grid.Row="6" Text="Izdavač *"/>
         <ComboBox Grid.Row="6" Grid.Column="1"
                   ItemsSource="{Binding Izdavaci}"
                   DisplayMemberPath="Naziv"
                   SelectedValuePath="Id"
-                  SelectedValue="{Binding Knjiga.IzdavacId}"/>
+                    SelectedValue="{Binding Knjiga.IzdavacId, ValidatesOnDataErrors=True}"/>
 
-        <TextBlock Grid.Row="7" Text="Autori *"/>
+        <TextBlock Grid.Row="7" Text="Autori"/>
         <ListBox Grid.Row="7" Grid.Column="1"
          x:Name="ListaAutora"
          ItemsSource="{Binding Autori}"
-         DisplayMemberPath="Ime"
          SelectionMode="Multiple"
          SelectionChanged="ListaAutora_SelectionChanged"
-         Height="120"/>
+                  Height="120">
+            <!-- NOVO: prikazuje ime i prezime -->
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock>
+                        <Run Text="{Binding Ime, Mode=OneWay}"/>
+                        <Run Text="{Binding Prezime, Mode=OneWay}"/>
+                    </TextBlock>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
 
         <StackPanel Grid.Row="8" Grid.ColumnSpan="2"
             Orientation="Horizontal"
@@ -77,6 +106,7 @@
 
             <Button Content="Potvrdi"
             Width="90"
+            IsEnabled="{Binding Knjiga.IsValid}"
             Click="Potvrdi_Click"/>
         </StackPanel>
     </Grid>

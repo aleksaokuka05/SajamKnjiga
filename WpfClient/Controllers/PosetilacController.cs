@@ -5,17 +5,24 @@ using Core.Observer;
 
 namespace SajamKnjiga.Controllers
 {
+    // Izvor: OISISI, Vezbe 7, MVCExample (Controller)
     public class PosetilacController
     {
         private readonly PosetilacDAO _posetilacDAO;
         private readonly AdresaDAO _adresaDAO;
+        private readonly KupovinaDAO _kupovinaDAO;
+        private readonly StavkaListeZeljaDAO _stavkaListeZeljaDAO;
 
         public PosetilacController(
             PosetilacDAO posetilacDAO,
-            AdresaDAO adresaDAO)
+            AdresaDAO adresaDAO,
+            KupovinaDAO kupovinaDAO,
+            StavkaListeZeljaDAO stavkaListeZeljaDAO)
         {
             _posetilacDAO = posetilacDAO;
             _adresaDAO = adresaDAO;
+            _kupovinaDAO = kupovinaDAO;
+            _stavkaListeZeljaDAO = stavkaListeZeljaDAO;
         }
 
         public List<Posetilac> GetAllPosetioci()
@@ -111,10 +118,33 @@ namespace SajamKnjiga.Controllers
             _posetilacDAO.UpdatePosetilac(posetilac);
         }
 
-        // Brisanje posetioca
         public void Delete(int posetilacId)
         {
+            ProveriDaLiSeKoristi(posetilacId);
             _posetilacDAO.RemovePosetilac(posetilacId);
+        }
+
+        // Posetilac sa kupovinama ili listom zelja ne sme da se obrise,
+        // da ne ostanu podaci koji pokazuju na nepostojeceg posetioca (isto kao u konzoli)
+        private void ProveriDaLiSeKoristi(int posetilacId)
+        {
+            int brojKupovina = 0;
+
+            foreach (Kupovina kupovina in _kupovinaDAO.GetAllKupovine())
+            {
+                if (kupovina.PosetilacId == posetilacId)
+                {
+                    brojKupovina++;
+                }
+            }
+
+            int brojZelja = _stavkaListeZeljaDAO.PronadjiListuZeljaPosetioca(posetilacId).Count;
+
+            if (brojKupovina > 0 || brojZelja > 0)
+            {
+                throw new InvalidOperationException(
+                    $"Posetilac ne može da se obriše jer ima kupovine ({brojKupovina}) ili knjige na listi želja ({brojZelja}).");
+            }
         }
 
         // Prijavljivanje posmatraca

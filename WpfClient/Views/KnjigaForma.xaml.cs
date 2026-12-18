@@ -8,6 +8,7 @@ using System.Linq;
 using System;
 namespace SajamKnjiga.Views
 {
+    // Izvor: OISISI, Vezbe 8, ValidationExample (AddVehicle)
     public partial class KnjigaForma : Window
     {
         private readonly KnjigaController _knjigaController;
@@ -44,45 +45,44 @@ namespace SajamKnjiga.Views
             Autori = _knjigaController.GetAllAutori();
 
             DataContext = this;
+
+            if (_izmena)
+            {
+                Title = "Izmena knjige";
+                OznaciAutoreKnjige();
+            }
+        }
+
+        //kod izmene u listi se unapred oznace autori koje knjiga vec ima
+        private void OznaciAutoreKnjige()
+        {
+            List<Autor> autoriKnjige = _knjigaController.GetAutoriKnjige(Knjiga.Id);
+
+            foreach (Autor autor in Autori)
+            {
+                if (autoriKnjige.Exists(a => a.Id == autor.Id))
+                {
+                    ListaAutora.SelectedItems.Add(autor);
+                }
+            }
         }
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
             try
             {
-                Izdavac? izdavac = Izdavaci
-                    .FirstOrDefault(i => i.Id == Knjiga.IzdavacId);
-
-                if (izdavac == null)
-                {
-                    MessageBox.Show("Izaberite izdavača.");
-                    return;
-                }
-
-                Knjiga novaKnjiga = new Knjiga(
-                    Knjiga.ISBN,
-                    Knjiga.Naziv,
-                    Knjiga.Zanr,
-                    Knjiga.GodinaIzdanja,
-                    Knjiga.Cena,
-                    Knjiga.BrojStrana,
-                    izdavac
-                );
-
-                novaKnjiga.Autori = Knjiga.Autori;
-
+                
                 if (_izmena)
                 {
-                    novaKnjiga.Id = Knjiga.Id;
-                    _knjigaController.Update(novaKnjiga);
+                    _knjigaController.Update(Knjiga.ToKnjiga());
                 }
                 else
                 {
-                    _knjigaController.Add(novaKnjiga);
+                    _knjigaController.Add(Knjiga.ToKnjiga());
                 }
 
                 Close();
             }
-            catch (Exception ex)
+            catch (InvalidOperationException ex)
             {
                 MessageBox.Show(ex.Message);
             }

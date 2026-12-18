@@ -6,7 +6,7 @@ using Core.Models;
 
 namespace SajamKnjiga.DTO
 {
-    // Izvor -> vezbe br. 5
+    // Izvor: OISISI, Vezbe 5, CRUDExample (DTO) i Vezbe 8, ValidationExample (IDataErrorInfo)
     public class PosetilacDTO : INotifyPropertyChanged, IDataErrorInfo
     {
         public int Id { get; set; }
@@ -179,7 +179,7 @@ namespace SajamKnjiga.DTO
             }
         }
 
-        public string Adresa => $"{Ulica} {Broj}, {Grad}, {Drzava}";
+        public string Adresa => string.IsNullOrEmpty(Ulica) ? string.Empty : $"{Ulica} {Broj}, {Grad}, {Drzava}";
 
         public PosetilacDTO()
         {
