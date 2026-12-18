@@ -54,6 +54,7 @@ namespace Core.Models
 
         public void FromCSV(string[] values)
         {
+  
             Id = int.Parse(values[0]);
             Sifra = values[1];
             Naziv = values[2];

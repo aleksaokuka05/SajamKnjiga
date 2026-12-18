@@ -67,7 +67,11 @@ namespace SajamKnjiga
 
             Posetioci = new ObservableCollection<PosetilacDTO>();
 
-            _knjigaController = new KnjigaController(new KnjigaDAO());   
+            _knjigaController = new KnjigaController(
+            new KnjigaDAO(),
+            new AutorDAO(),
+            new IzdavacDAO()
+            );
             Knjige = new ObservableCollection<KnjigaDTO>();
 
             DataContext = this;
@@ -157,6 +161,12 @@ namespace SajamKnjiga
             else if (Tabovi.SelectedIndex == 1)
             {
                 AutorForma prozor = new AutorForma(_autorController);
+                prozor.Owner = this;
+                prozor.ShowDialog();
+            }
+            else if (Tabovi.SelectedIndex == 2)
+            {
+                KnjigaForma prozor = new KnjigaForma(_knjigaController);
                 prozor.Owner = this;
                 prozor.ShowDialog();
             }

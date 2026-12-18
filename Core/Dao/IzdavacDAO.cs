@@ -5,6 +5,7 @@ using System.Linq;
 using Core.Models;
 using Core.Utils;
 
+
 namespace Core.DAO
 {
     // Izvor: OISISI, Vezbe 3, CRUDExample (DAO pattern)
@@ -19,6 +20,7 @@ namespace Core.DAO
         {
             _storage = new Storage<Izdavac>("izdavaci.csv");
             _izdavaci = _storage.Load();
+           
 
             _sledeciId = _izdavaci.Count == 0
                 ? 1
