@@ -11,6 +11,7 @@ namespace SajamKnjiga.Views
     public partial class KnjigaForma : Window
     {
         private readonly KnjigaController _knjigaController;
+        private bool _izmena;
 
         public KnjigaDTO Knjiga { get; set; }
 
@@ -26,12 +27,18 @@ namespace SajamKnjiga.Views
                 .ToList();
         }
         public KnjigaForma(KnjigaController knjigaController)
+            : this(knjigaController, null)
+        {
+        }
+
+        public KnjigaForma(KnjigaController knjigaController, KnjigaDTO? knjiga)
         {
             InitializeComponent();
 
             _knjigaController = knjigaController;
 
-            Knjiga = new KnjigaDTO();
+            _izmena = knjiga != null;
+            Knjiga = knjiga ?? new KnjigaDTO();
 
             Izdavaci = _knjigaController.GetAllIzdavaci();
             Autori = _knjigaController.GetAllAutori();
@@ -63,7 +70,15 @@ namespace SajamKnjiga.Views
 
                 novaKnjiga.Autori = Knjiga.Autori;
 
-                _knjigaController.Add(novaKnjiga);
+                if (_izmena)
+                {
+                    novaKnjiga.Id = Knjiga.Id;
+                    _knjigaController.Update(novaKnjiga);
+                }
+                else
+                {
+                    _knjigaController.Add(novaKnjiga);
+                }
 
                 Close();
             }

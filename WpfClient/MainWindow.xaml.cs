@@ -31,6 +31,7 @@ namespace SajamKnjiga
         private readonly PosetilacController _posetilacController;
         public ObservableCollection<PosetilacDTO> Posetioci { get; set; }
         public PosetilacDTO? SelectedPosetilac { get; set; }
+        public KnjigaDTO? SelectedKnjiga { get; set; }
 
         private readonly KnjigaController _knjigaController;         
         public ObservableCollection<KnjigaDTO> Knjige { get; set; }
@@ -203,6 +204,10 @@ namespace SajamKnjiga
             {
                 IzmeniAutora();
             }
+            else if (Tabovi.SelectedIndex == 2)
+            {
+                IzmeniKnjigu();
+            }
             else
             {
                 MessageBox.Show("Izmena - " + NazivAktivnogTaba());
@@ -226,6 +231,26 @@ namespace SajamKnjiga
             AutorDTO kopija = new AutorDTO(autor, _autorController.GetAdresa(autor.AdresaId));
 
             AutorForma prozor = new AutorForma(_autorController, kopija);
+            prozor.Owner = this;
+            prozor.ShowDialog();
+        }
+
+        private void IzmeniKnjigu()
+        {
+            if (SelectedKnjiga == null)
+            {
+                MessageBox.Show("Prvo označite knjigu u tabeli.");
+                return;
+            }
+
+            Knjiga? knjiga = _knjigaController.GetKnjigaById(SelectedKnjiga.Id);
+
+            if (knjiga == null)
+                return;
+
+            KnjigaDTO kopija = new KnjigaDTO(knjiga);
+
+            KnjigaForma prozor = new KnjigaForma(_knjigaController, kopija);
             prozor.Owner = this;
             prozor.ShowDialog();
         }

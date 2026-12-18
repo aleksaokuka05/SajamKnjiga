@@ -204,7 +204,12 @@
                 </DataGrid>
             </TabItem>
             <TabItem Header="Knjige">
-                <DataGrid x:Name="TabelaKnjiga" ItemsSource="{Binding Knjige}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
+                <DataGrid x:Name="TabelaKnjiga"
+                ItemsSource="{Binding Knjige}"
+                SelectedItem="{Binding SelectedKnjiga, Mode=TwoWay}"
+                AutoGenerateColumns="False"
+                IsReadOnly="True"
+                SelectionMode="Single">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="*"/>
                         <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="*"/>
