@@ -12,12 +12,14 @@ namespace SajamKnjiga.Controllers
         private readonly AutorDAO _autorDAO;
         private readonly AdresaDAO _adresaDAO;
         private readonly IzdavacDAO _izdavacDAO;
+        private readonly KnjigaAutorDAO _knjigaAutorDAO;
 
-        public AutorController(AutorDAO autorDAO, AdresaDAO adresaDAO, IzdavacDAO izdavacDAO)
+        public AutorController(AutorDAO autorDAO, AdresaDAO adresaDAO, IzdavacDAO izdavacDAO, KnjigaAutorDAO knjigaAutorDAO)
         {
             _autorDAO = autorDAO;
             _adresaDAO = adresaDAO;
             _izdavacDAO = izdavacDAO;
+            _knjigaAutorDAO = knjigaAutorDAO;
         }
 
         public List<Autor> GetAllAutori()
@@ -101,9 +103,31 @@ namespace SajamKnjiga.Controllers
             }
         }
 
+        // brisanje autora (8.12)
+        // Sef izdavaca ne sme da se obrise, jer bi izdavac ostao bez sefa.
+        // Brisu se i veze autora sa knjigama i njegova adresa.
         public void Delete(int autorId)
         {
-            _autorDAO.RemoveAutor(autorId);
+            foreach (Izdavac izdavac in _izdavacDAO.GetAllIzdavaci())
+            {
+                if (izdavac.SefIzdavacaId == autorId)
+                {
+                    throw new InvalidOperationException(
+                        $"Autor ne može da se obriše jer je šef izdavača {izdavac.Naziv}.");
+                }
+            }
+
+            foreach (KnjigaAutor veza in _knjigaAutorDAO.PronadjiKnjigeAutora(autorId))
+            {
+                _knjigaAutorDAO.ObrisiKnjigaAutor(veza.KnjigaId, autorId);
+            }
+
+            Autor? autor = _autorDAO.RemoveAutor(autorId);
+
+            if (autor != null)
+            {
+                _adresaDAO.RemoveAdresa(autor.AdresaId);
+            }
         }
 
         public void Subscribe(IObserver observer)
