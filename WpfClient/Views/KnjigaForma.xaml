@@ -1,0 +1,84 @@
+﻿<Window x:Class="SajamKnjiga.Views.KnjigaForma"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dodavanje knjige"
+        Width="500"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="140"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="ISBN *"/>
+        <TextBox Grid.Row="0" Grid.Column="1"
+                 Text="{Binding Knjiga.ISBN, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <TextBlock Grid.Row="1" Text="Naziv *"/>
+        <TextBox Grid.Row="1" Grid.Column="1"
+                 Text="{Binding Knjiga.Naziv, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <TextBlock Grid.Row="2" Text="Cena *"/>
+        <TextBox Grid.Row="2" Grid.Column="1"
+                 Text="{Binding Knjiga.Cena, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <TextBlock Grid.Row="3" Text="Godina izdanja *"/>
+        <TextBox Grid.Row="3" Grid.Column="1"
+                 Text="{Binding Knjiga.GodinaIzdanja, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <TextBlock Grid.Row="4" Text="Žanr *"/>
+        <TextBox Grid.Row="4" Grid.Column="1"
+                 Text="{Binding Knjiga.Zanr, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <TextBlock Grid.Row="5" Text="Broj strana *"/>
+        <TextBox Grid.Row="5" Grid.Column="1"
+                 Text="{Binding Knjiga.BrojStrana, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <TextBlock Grid.Row="6" Text="Izdavač *"/>
+        <ComboBox Grid.Row="6" Grid.Column="1"
+                  ItemsSource="{Binding Izdavaci}"
+                  DisplayMemberPath="Naziv"
+                  SelectedValuePath="Id"
+                  SelectedValue="{Binding Knjiga.IzdavacId}"/>
+
+        <TextBlock Grid.Row="7" Text="Autori *"/>
+        <ListBox Grid.Row="7" Grid.Column="1"
+         x:Name="ListaAutora"
+         ItemsSource="{Binding Autori}"
+         DisplayMemberPath="Ime"
+         SelectionMode="Multiple"
+         SelectionChanged="ListaAutora_SelectionChanged"
+         Height="120"/>
+
+        <StackPanel Grid.Row="8" Grid.ColumnSpan="2"
+            Orientation="Horizontal"
+            HorizontalAlignment="Right"
+            Margin="0,15,0,0">
+
+            <Button Content="Odustani"
+            Width="90"
+            Margin="0,0,10,0"
+            Click="Odustani_Click"/>
+
+            <Button Content="Potvrdi"
+            Width="90"
+            Click="Potvrdi_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
+
