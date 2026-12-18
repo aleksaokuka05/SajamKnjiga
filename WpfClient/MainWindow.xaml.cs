@@ -222,7 +222,32 @@ namespace SajamKnjiga
 
         private void Obrisi_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Brisanje - " + NazivAktivnogTaba());
+            // Brisanje posetioca
+            if (Tabovi.SelectedIndex == 0)
+            {
+                if (SelectedPosetilac == null)
+                {
+                    MessageBox.Show("Izaberite posetioca kojeg želite da obrišete.");
+                    return;
+                }
+
+                MessageBoxResult rezultat = MessageBox.Show(
+                    "Da li ste sigurni da želite da obrišete izabranog posetioca?",
+                    "Potvrda brisanja",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning
+                );
+
+                if (rezultat == MessageBoxResult.Yes)
+                {
+                    _posetilacController.Delete(SelectedPosetilac.Id);
+                }
+            }
+            // Brisanje autora i knjige ćemo dodati kasnije
+            else
+            {
+                MessageBox.Show("Brisanje - " + NazivAktivnogTaba());
+            }
         }
 
         private void Pretrazi_Click(object sender, RoutedEventArgs e)
