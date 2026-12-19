@@ -390,13 +390,21 @@ namespace SajamKnjiga
             Close();
         }
 
+        // verzija, opis aplikacije i biografije autora (8.6, Help -> About)
         private void About_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show(
-                "Sajam knjiga\nAplikacija za upravljanje sajmom knjiga.",
-                "About",
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            string tekst =
+                "Sajam knjiga, verzija 2.0\n\n" +
+                "Desktop aplikacija za evidenciju posetilaca, autora, knjiga i izdavača " +
+                "na sajmu knjiga. Omogućava prikaz, dodavanje, izmenu i brisanje podataka, " +
+                "koji se čuvaju u CSV datotekama.\n\n" +
+                "Autori:\n\n" +
+                "Aleksa Okuka (RA205-2024): student treće godine Fakulteta tehničkih nauka " +
+                "u Novom Sadu. Na projektu radio posetioce, kupovine, izdavače, meni i statusnu traku.\n\n" +
+                "Luka Marceta (RA199-2024): student treće godine Fakulteta tehničkih nauka " +
+                "u Novom Sadu. Na projektu radio autore, knjige, adrese, glavni prozor i toolbar.";
+
+            MessageBox.Show(this, tekst, "About", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
 
