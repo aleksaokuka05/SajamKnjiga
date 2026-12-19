@@ -1,8 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using Core.Interfaces;
 using System.Text;
-using System.Linq;
-using Core.Interfaces;
 
 namespace Core.Models
 {
@@ -14,8 +11,8 @@ namespace Core.Models
         public string Naziv { get; set; }
         public int SefIzdavacaId { get; set; }
         public Autor? SefIzdavaca { get; set; }
-        public List<Autor> Autori { get; set; } 
-        public List<Knjiga> Knjige { get; set; } 
+        public List<Autor> Autori { get; set; }
+        public List<Knjiga> Knjige { get; set; }
 
 
 
@@ -25,7 +22,7 @@ namespace Core.Models
             Naziv = string.Empty;
             Autori = new List<Autor>();
             Knjige = new List<Knjiga>();
-        
+
         }
 
         public Izdavac(string sifra, string naziv, Autor sefIzdavaca)
@@ -54,7 +51,7 @@ namespace Core.Models
 
         public void FromCSV(string[] values)
         {
-  
+
             Id = int.Parse(values[0]);
             Sifra = values[1];
             Naziv = values[2];

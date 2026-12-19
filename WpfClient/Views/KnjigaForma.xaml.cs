@@ -1,11 +1,7 @@
-﻿
-using System.Collections.Generic;
-using System.Windows;
-using Core.Models;
+﻿using Core.Models;
 using SajamKnjiga.Controllers;
 using SajamKnjiga.DTO;
-using System.Linq;
-using System;
+using System.Windows;
 namespace SajamKnjiga.Views
 {
     // Izvor: OISISI, Vezbe 8, ValidationExample (AddVehicle)
@@ -70,7 +66,7 @@ namespace SajamKnjiga.Views
         {
             try
             {
-                
+
                 if (_izmena)
                 {
                     _knjigaController.Update(Knjiga.ToKnjiga());

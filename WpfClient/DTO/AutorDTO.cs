@@ -1,6 +1,6 @@
-﻿using System.ComponentModel;
+﻿using Core.Models;
+using System.ComponentModel;
 using System.Text.RegularExpressions;
-using Core.Models;
 
 namespace SajamKnjiga.DTO
 {

@@ -13,8 +13,8 @@ namespace SajamKnjiga.Controllers
         private readonly AutorDAO _autorDAO;
         private readonly IzdavacDAO _izdavacDAO;
         private readonly KnjigaAutorDAO _knjigaAutorDAO;
-        private readonly KupovinaDAO _kupovinaDAO;                   
-        private readonly StavkaListeZeljaDAO _stavkaListeZeljaDAO;   
+        private readonly KupovinaDAO _kupovinaDAO;
+        private readonly StavkaListeZeljaDAO _stavkaListeZeljaDAO;
 
         public KnjigaController(
             KnjigaDAO knjigaDAO,
@@ -28,8 +28,8 @@ namespace SajamKnjiga.Controllers
             _autorDAO = autorDAO;
             _izdavacDAO = izdavacDAO;
             _knjigaAutorDAO = knjigaAutorDAO;
-            _kupovinaDAO = kupovinaDAO;                   
-            _stavkaListeZeljaDAO = stavkaListeZeljaDAO;    
+            _kupovinaDAO = kupovinaDAO;
+            _stavkaListeZeljaDAO = stavkaListeZeljaDAO;
         }
 
         public List<Knjiga> GetAllKnjige()
@@ -103,7 +103,7 @@ namespace SajamKnjiga.Controllers
 
         public void Delete(int id)
         {
-            ProveriDaLiSeKoristi(id);               
+            ProveriDaLiSeKoristi(id);
             SacuvajAutore(id, new List<Autor>());   // brisu se i veze sa autorima
             _knjigaDAO.RemoveKnjiga(id);
         }

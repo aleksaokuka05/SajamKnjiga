@@ -1,8 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using Core.Interfaces;
 using System.Text;
-using System.Linq;
-using Core.Interfaces;
 
 namespace Core.Models
 {
@@ -28,7 +25,7 @@ namespace Core.Models
 
         public int TrenutnaGodinaClanstva { get; set; }
         public StatusPosetioca Status { get; set; }
-       
+
 
         public List<Kupovina> Kupovine { get; set; }
         public List<Knjiga> ListaZelja { get; set; }
@@ -74,7 +71,7 @@ namespace Core.Models
             BrojClanskeKarte = brojClanskeKarte;
             TrenutnaGodinaClanstva = trenutnaGodinaClanstva;
             Status = status;
-           
+
 
             Kupovine = new List<Kupovina>();
             ListaZelja = new List<Knjiga>();
@@ -94,7 +91,7 @@ namespace Core.Models
                 BrojClanskeKarte,
                 TrenutnaGodinaClanstva.ToString(),
                 Status.ToString()
-        
+
             };
 
             return niz_polja;

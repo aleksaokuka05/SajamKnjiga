@@ -1,11 +1,11 @@
-﻿using System.Windows;
-using SajamKnjiga.Controllers;
+﻿using SajamKnjiga.Controllers;
 using SajamKnjiga.DTO;
+using System.Windows;
 
 namespace SajamKnjiga.Views
 {
     // Izvor: OISISI, Vezbe 8, ValidationExample (AddVehicle)
-    
+
     public partial class AutorForma : Window
     {
         private readonly AutorController _autorController;
@@ -45,7 +45,7 @@ namespace SajamKnjiga.Views
                 {
                     _autorController.Add(Autor.ToAutor(), Autor.ToAdresa());
                 }
-                    Close();
+                Close();
             }
             catch (InvalidOperationException ex)
             {

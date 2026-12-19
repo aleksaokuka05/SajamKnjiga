@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Core.Interfaces
+﻿namespace Core.Interfaces
 {
 
     // Izvor: OISISI, Vezbe 3, SerializationExample/Serializable.cs

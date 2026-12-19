@@ -1,6 +1,4 @@
-﻿
-using System;
-using Core.Interfaces;
+﻿using Core.Interfaces;
 
 namespace Core.Models
 {
@@ -38,6 +36,6 @@ namespace Core.Models
             KnjigaId = int.Parse(values[1]);
         }
 
-     
+
     }
 }

@@ -1,9 +1,7 @@
-﻿
-using System;
-using System.Windows;
-using Core.Models;
+﻿using Core.Models;
 using SajamKnjiga.Controllers;
 using SajamKnjiga.DTO;
+using System.Windows;
 
 namespace SajamKnjiga.Views
 {
@@ -32,7 +30,7 @@ namespace SajamKnjiga.Views
             _posetilacController = posetilacController;
             _izmena = posetilac != null;
 
-           
+
             Posetilac = new PosetilacDTO();
 
             if (posetilac != null)

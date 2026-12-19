@@ -1,8 +1,4 @@
-﻿
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using Core.Models;
+﻿using Core.Models;
 using Core.Observer;
 using Core.Utils;
 
@@ -23,7 +19,7 @@ namespace Core.DAO
         {
             _storage = new Storage<Izdavac>("izdavaci.csv");
             _izdavaci = _storage.Load();
-           
+
 
             _sledeciId = _izdavaci.Count == 0 ? 1 : _izdavaci.Max(izdavac => izdavac.Id) + 1;
 
