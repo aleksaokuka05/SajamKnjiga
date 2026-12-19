@@ -33,7 +33,8 @@ namespace SajamKnjiga
         public PosetilacDTO? SelectedPosetilac { get; set; }
         public KnjigaDTO? SelectedKnjiga { get; set; }
 
-        private readonly KnjigaController _knjigaController;         
+        private readonly KnjigaController _knjigaController;
+        private readonly IzdavacController _izdavacController;  
         public ObservableCollection<KnjigaDTO> Knjige { get; set; }
         public MainWindow()
         {
@@ -78,6 +79,8 @@ namespace SajamKnjiga
 
             _knjigaController = new KnjigaController(knjigaDAO, autorDAO, izdavacDAO, knjigaAutorDAO, kupovinaDAO, stavkaListeZeljaDAO);
             Knjige = new ObservableCollection<KnjigaDTO>();
+
+            _izdavacController = new IzdavacController(izdavacDAO, autorDAO);  
 
             DataContext = this;
 
@@ -382,7 +385,10 @@ namespace SajamKnjiga
 
         private void OpenPublishers_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Open Publishers");
+            
+            IzdavaciProzor prozor = new IzdavaciProzor(_izdavacController);
+            prozor.Owner = this;
+            prozor.ShowDialog();
         }
 
         private void Close_Click(object sender, RoutedEventArgs e)
