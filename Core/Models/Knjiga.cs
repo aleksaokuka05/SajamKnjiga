@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using Core.Interfaces;
 using System.Globalization;
-using System.Linq;
 using System.Text;
-using Core.Interfaces;
 
 namespace Core.Models
 {

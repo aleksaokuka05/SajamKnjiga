@@ -1,7 +1,5 @@
-﻿
-using System;
+﻿using Core.Models;
 using System.Globalization;
-using Core.Models;
 
 namespace ConsoleClient.Views
 {

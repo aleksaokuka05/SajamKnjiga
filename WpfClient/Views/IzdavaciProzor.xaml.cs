@@ -1,9 +1,9 @@
-﻿using System.Collections.ObjectModel;
-using System.Windows;
-using Core.Models;
+﻿using Core.Models;
 using Core.Observer;
 using SajamKnjiga.Controllers;
 using SajamKnjiga.DTO;
+using System.Collections.ObjectModel;
+using System.Windows;
 
 namespace SajamKnjiga.Views
 {

@@ -1,5 +1,4 @@
-﻿using System;
-using Core.Interfaces;
+﻿using Core.Interfaces;
 
 namespace Core.Models
 {
@@ -37,6 +36,6 @@ namespace Core.Models
             AutorId = int.Parse(values[1]);
         }
 
-    
+
     }
 }

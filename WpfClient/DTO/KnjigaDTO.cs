@@ -1,7 +1,6 @@
-﻿using System.ComponentModel;
-using Core.Models;
-using System.Collections.Generic;
-using System.Globalization;              
+﻿using Core.Models;
+using System.ComponentModel;
+using System.Globalization;
 using System.Text.RegularExpressions;
 
 namespace SajamKnjiga.DTO
@@ -10,7 +9,7 @@ namespace SajamKnjiga.DTO
     public class KnjigaDTO : INotifyPropertyChanged, IDataErrorInfo
     {
         public int Id { get; set; }
-        
+
         public List<Autor> Autori { get; set; } = new List<Autor>();
         private string isbn = string.Empty;
         public string ISBN
@@ -40,7 +39,7 @@ namespace SajamKnjiga.DTO
             }
         }
 
-        
+
         private string cena = string.Empty;
         public string Cena
         {
@@ -123,9 +122,9 @@ namespace SajamKnjiga.DTO
             ISBN = knjiga.ISBN;
             Naziv = knjiga.Naziv;
             Zanr = knjiga.Zanr;
-            Cena = knjiga.Cena.ToString("F2", CultureInfo.InvariantCulture);   
-            GodinaIzdanja = knjiga.GodinaIzdanja.ToString();                   
-            BrojStrana = knjiga.BrojStrana.ToString();                          
+            Cena = knjiga.Cena.ToString("F2", CultureInfo.InvariantCulture);
+            GodinaIzdanja = knjiga.GodinaIzdanja.ToString();
+            BrojStrana = knjiga.BrojStrana.ToString();
             IzdavacId = knjiga.IzdavacId;
             Autori = new List<Autor>(knjiga.Autori);
         }
@@ -236,7 +235,7 @@ namespace SajamKnjiga.DTO
             if (PropertyChanged != null)
             {
                 PropertyChanged(this, new PropertyChangedEventArgs(name));
-                PropertyChanged(this, new PropertyChangedEventArgs("IsValid"));  
+                PropertyChanged(this, new PropertyChangedEventArgs("IsValid"));
             }
         }
     }

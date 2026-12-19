@@ -1,17 +1,13 @@
-﻿
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using Core.Models;
-using Core.Utils;
+﻿using Core.Models;
 using Core.Observer;
+using Core.Utils;
 
 namespace Core.DAO
 {
     // Izvor: OISISI, Vezbe 3, CRUDExample (DAO pattern)
     public class PosetilacDAO
     {
-        
+
         private readonly List<Posetilac> _posetioci;
         private readonly Storage<Posetilac> _storage;
 

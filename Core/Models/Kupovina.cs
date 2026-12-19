@@ -1,8 +1,7 @@
 ﻿using Core.Interfaces;
-using System;
 using System.Text;
 
-namespace Core.Models 
+namespace Core.Models
 {
     public class Kupovina : ISerializable
     {

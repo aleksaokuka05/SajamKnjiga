@@ -1,25 +1,16 @@
-﻿using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
-using System.Windows.Threading;
-using System.Collections.ObjectModel;  
-using Core.DAO;                        
+﻿using Core.DAO;
 using Core.Models;
 using Core.Observer;
 using SajamKnjiga.Controllers;
 using SajamKnjiga.DTO;
 using SajamKnjiga.Views;
+using System.Collections.ObjectModel;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Threading;
 
 namespace SajamKnjiga
 {
-
     // Izvor: OISISI, Vezbe 7, MVCExample (Observer i MVC)
     public partial class MainWindow : Window, IObserver
     {
@@ -34,7 +25,7 @@ namespace SajamKnjiga
         public KnjigaDTO? SelectedKnjiga { get; set; }
 
         private readonly KnjigaController _knjigaController;
-        private readonly IzdavacController _izdavacController;  
+        private readonly IzdavacController _izdavacController;
         public ObservableCollection<KnjigaDTO> Knjige { get; set; }
         public MainWindow()
         {
@@ -80,7 +71,7 @@ namespace SajamKnjiga
             _knjigaController = new KnjigaController(knjigaDAO, autorDAO, izdavacDAO, knjigaAutorDAO, kupovinaDAO, stavkaListeZeljaDAO);
             Knjige = new ObservableCollection<KnjigaDTO>();
 
-            _izdavacController = new IzdavacController(izdavacDAO, autorDAO);  
+            _izdavacController = new IzdavacController(izdavacDAO, autorDAO);
 
             DataContext = this;
 
@@ -91,7 +82,7 @@ namespace SajamKnjiga
 
         }
 
-       
+
         public void Update()
         {
             OsveziPosetioce();
@@ -99,7 +90,7 @@ namespace SajamKnjiga
             OsveziKnjige();
         }
 
-      
+
         private void OsveziAutore()
         {
             Autori.Clear();
@@ -141,7 +132,7 @@ namespace SajamKnjiga
             }
         }
 
-       
+
 
         // Dugmad rade nad entitetom ciji je tab trenutno otvoren
 
@@ -183,11 +174,11 @@ namespace SajamKnjiga
 
         private void Izmeni_Click(object sender, RoutedEventArgs e)
         {
- 
+
             // 0 je tab Posetioci
             if (Tabovi.SelectedIndex == 0)
             {
-                if (SelectedPosetilac  == null)
+                if (SelectedPosetilac == null)
                 {
                     MessageBox.Show("Izaberite posetioca kojeg želite da izmenite.");
                     return;
@@ -216,7 +207,7 @@ namespace SajamKnjiga
             }
         }
 
-       
+
 
         private void IzmeniAutora()
         {
@@ -287,7 +278,7 @@ namespace SajamKnjiga
                     }
                 }
             }
-            // NOVO: brisanje autora i knjige (8.12)
+            //  brisanje autora i knjige (8.12)
             else if (Tabovi.SelectedIndex == 1)
             {
                 ObrisiAutora();
@@ -298,7 +289,7 @@ namespace SajamKnjiga
             }
         }
 
-        // NOVO: brisanje autora uz potvrdu (8.12)
+        // brisanje autora uz potvrdu (8.12)
         private void ObrisiAutora()
         {
             if (SelectedAutor == null)
@@ -326,7 +317,7 @@ namespace SajamKnjiga
             }
         }
 
-        // NOVO: brisanje knjige uz potvrdu (8.12)
+        // brisanje knjige uz potvrdu (8.12)
         private void ObrisiKnjigu()
         {
             if (SelectedKnjiga == null)
@@ -353,7 +344,7 @@ namespace SajamKnjiga
                 MessageBox.Show(ex.Message, "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
-        
+
 
         private void Pretrazi_Click(object sender, RoutedEventArgs e)
         {
@@ -361,7 +352,7 @@ namespace SajamKnjiga
         }
 
 
-        
+
 
         private void Save_Click(object sender, RoutedEventArgs e)
         {
@@ -385,7 +376,7 @@ namespace SajamKnjiga
 
         private void OpenPublishers_Click(object sender, RoutedEventArgs e)
         {
-            
+
             IzdavaciProzor prozor = new IzdavaciProzor(_izdavacController);
             prozor.Owner = this;
             prozor.ShowDialog();

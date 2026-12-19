@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using Core.DAO;
+﻿using Core.DAO;
 using Core.Models;
 using Core.Services;
 
